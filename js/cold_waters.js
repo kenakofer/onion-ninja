@@ -550,9 +550,8 @@ function decompressRecording(recording) {
 // live in localStorage under STORAGE_KEY, in the same compressed shape the old
 // POST body used, so a shared leaderboard could consume them unchanged.
 
+// The player's name and id are set up in index.html, before this file loads.
 const STORAGE_KEY = 'onion_ninja_recordings';
-const NAME_KEY = 'onion_ninja_name';
-const ID_KEY = 'onion_ninja_id';
 // Recordings are input arrays; keep the pile bounded.
 const MAX_STORED_PER_BOARD = 5;
 
