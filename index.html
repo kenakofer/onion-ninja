@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Onion Ninja</title>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <script src="//cdn.jsdelivr.net/npm/phaser@3.22.0/dist/phaser.min.js"></script>
+    <script type="text/javascript" src="js/md5.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: #233f7a;
+    font-family: sans-serif;
+}
+canvas {
+    border: 3px solid black;
+}
+#name_prompt {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #233f7a;
+    z-index: 10;
+}
+#name_prompt form {
+    background: #fff;
+    padding: 28px 32px;
+    border-radius: 6px;
+    max-width: 320px;
+    text-align: center;
+}
+#name_prompt h1 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+#name_prompt p {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 16px;
+}
+#name_prompt input {
+    font-size: 16px;
+    padding: 7px 9px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+}
+#name_prompt button {
+    margin-top: 12px;
+    font-size: 15px;
+    padding: 7px 22px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 3px;
+    background: #233f7a;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+    <div id='name_prompt'>
+        <form id='name_form'>
+            <h1>Onion Ninja</h1>
+            <p>Pick a name for your high scores. Stored in this browser only.</p>
+            <input id='name_input' type='text' maxlength='24' autocomplete='off' autofocus>
+            <button type='submit'>Play</button>
+        </form>
+    </div>
+    <div id='game_div'></div>
+
+    <script type="text/javascript">
+        // Identity used to come from the Flask session. It is now per-browser:
+        // a display name for the local leaderboard, plus a stable id kept so a
+        // shared leaderboard could tell runs apart later.
+        var NAME_KEY = 'onion_ninja_name';
+        var ID_KEY = 'onion_ninja_id';
+
+        var user_name = localStorage.getItem(NAME_KEY) || "";
+        var user_id = localStorage.getItem(ID_KEY);
+        if (!user_id) {
+            user_id = (crypto.randomUUID && crypto.randomUUID()) ||
+                      (Date.now().toString(16) + Math.random().toString(16).slice(2));
+            localStorage.setItem(ID_KEY, user_id);
+        }
+
+        function start_game() {
+            document.getElementById('name_prompt').style.display = 'none';
+            var s = document.createElement('script');
+            s.src = 'js/cold_waters.js';
+            document.body.appendChild(s);
+        }
+
+        document.getElementById('name_form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var chosen = document.getElementById('name_input').value.trim();
+            if (!chosen)
+                return;
+            user_name = chosen;
+            localStorage.setItem(NAME_KEY, user_name);
+            start_game();
+        });
+
+        if (user_name) {
+            start_game();
+        } else {
+            document.getElementById('name_input').focus();
+        }
+    </script>
+</body>
+</html>

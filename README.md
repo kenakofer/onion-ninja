@@ -1,10 +1,31 @@
-# games.kenakofer.com
-This repository holds the files for https://games.kenakofer.com, a site for homemade
-multiplayer online board games.
+# Onion Ninja
 
-The most substantial portion of this project [Freeplay](https://games.kenakofer.com/freeplay) aims to provide a general-purpose card table to which decks of cards can be added. Then the humans who play the game manage the rules themselves. This makes it simple to add a new card game by just collecting the image resources and specifying the pieces/cards in a json file. On my part, it beats spending dozens of hours of development to automate game logic for each new game.
+A chaotic survival arcade game: dodge falling crates, collect cloves, and
+outlive your own ghosts. Built with [Phaser 3](https://phaser.io/).
 
-The site's backend uses Flask, with addons socketio, sqlalchemy, and
-login.
+Play it at **<https://kenan.schaefkofer.com/onion-ninja/>**
 
-The frontend uses JQuery ~~and Knockout.js~~.
+## Ghosts
+
+Every run records your inputs frame by frame. Your best run for each
+seed/difficulty replays alongside you as a ghost, so you are always racing
+your past self. Recordings are stored in your browser's `localStorage` and
+survive across sessions.
+
+## History
+
+Extracted from [kenakofer/online-games](https://github.com/kenakofer/online-games)
+(formerly `games.gc.my`), where this ran as one page of a Flask site with
+server-side accounts and a shared leaderboard. This version is fully static —
+no backend, no accounts — so ghosts are your own rather than other players'.
+
+The recording format is unchanged from the server version, so a shared
+leaderboard could be reintroduced without a migration.
+
+## Developing
+
+No build step. Serve the directory:
+
+    python3 -m http.server 8000
+
+then open <http://localhost:8000/>.
